@@ -30,6 +30,12 @@ node debounce.js
 | 14  | `LRUCache` class                            | DSA               |                                | 🔲     |
 | 15  | Debounced autocomplete (race conditions)    | Machine coding    |                                | 🔲     |
 
+## Bonus / Follow-up variations
+
+| Question                                                       | Based on | File                                             | Status |
+| -------------------------------------------------------------- | -------- | ------------------------------------------------ | ------ |
+| Trailing-edge throttle (last call during cooldown still fires) | Q2       | [`throttle-trailing.js`](./throttle-trailing.js) | ✅     |
+
 ## Notes
 
 Each solution file includes the problem statement as a comment and test cases showing expected output.
