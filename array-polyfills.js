@@ -36,15 +36,6 @@ console.log(result); //[10, 20, 30]
 
 console.log([1, 2, 3, 4].myFilter(x => x % 2 === 0)); // [2, 4]
 console.log([0, 1, '', 'a', null, undefined, 2].myFilter(Boolean)); // [1, 'a', 2] — truthy check
-// JavaScript's falsy system works. Below are false in JS
-// false
-// 0
-// -0
-// 0n        (BigInt zero)
-// ""        (empty string)
-// null
-// undefined
-// NaN
 
 console.log([1, 2, 3, 4].myReduce((acc, x) => acc + x, 0)); // 10
 console.log([1, 2, 3, 4].myReduce((acc, x) => acc + x));    // 10 (no initial value)
