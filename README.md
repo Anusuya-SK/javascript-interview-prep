@@ -36,6 +36,24 @@ node debounce.js
 | -------------------------------------------------------------- | -------- | ------------------------------------------------ | ------ |
 | Trailing-edge throttle (last call during cooldown still fires) | Q2       | [`throttle-trailing.js`](./throttle-trailing.js) | ✅     |
 
+## Key learnings
+
+**Q1/Q2 — debounce vs throttle**
+
+- Debounce: waits for a pause in calls (fires once, after silence).
+- Throttle: fires at a fixed rate regardless of call frequency (leading-edge fires immediately, cooldown blocks/queues further calls).
+- Arrow functions inside `setTimeout` inherit `this` from the enclosing scope; regular functions get their own `this` based on how they're invoked — this matters when the debounced/throttled function is used as an object method.
+- The returned function inside `debounce`/`throttle` must be a **regular function** (not arrow), so it correctly picks up `this` based on how the _caller_ invokes it (plain call → `undefined`/global; method call like `obj.log()` → `obj`; DOM event listener → the element itself). `debounce` itself never sets `this` — it just forwards whatever `this` the returned function receives at call time, through to `fn` via `fn.apply(this, args)`.
+- `.call(thisArg, ...)` / `.apply(thisArg, [...])` / `.bind(thisArg)` are the explicit tools for controlling `this` when a plain function call wouldn't set it correctly on its own.
+
+**Q3 — array polyfills**
+
+- `.call(thisArg, ...)` vs `.apply(thisArg, [...])` — identical behavior, only difference is how arguments are passed (individually vs as an array).
+- `thisArg` is a caller-supplied second parameter (matching native `map`/`filter`/`forEach` signatures) — must be explicitly applied with `.call()`/`.apply()`, it isn't automatic.
+- Callbacks receive 3 args — `(element, index, array)` — matching the native contract, even if the caller's callback only uses the first one.
+- Declaring a loop-local variable (e.g. `const output = ...`) inside vs. outside the loop makes no real performance difference — the loop body re-executes fully each iteration either way. Declaring it inside (with `const`) is just slightly cleaner scoping style, not a memory/performance concern.
+- JS falsy values: `false, 0, -0, 0n, "", null, undefined, NaN` — everything else is truthy (including `'0'` as a string, `[]`, `{}`).
+
 ## Notes
 
 Each solution file includes the problem statement as a comment and test cases showing expected output.
