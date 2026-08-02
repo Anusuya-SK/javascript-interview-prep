@@ -23,7 +23,20 @@ Array.prototype.myFilter = function (callback, thisArg) {
 };
 
 Array.prototype.myReduce = function (callback, initialValue) {
-    // your logic here
+    let acc;
+    let startIndex;
+    if (arguments.length >= 2) {  // false — only 1 arg was passed (just callback)
+        acc = initialValue;
+        startIndex = 0;
+    } else {
+        if (this.length === 0) throw new TypeError('Reduce of empty array with no initial value');
+        acc = this[0];
+        startIndex = 1; // skip index 0 since it's already the starting accumulator
+    }
+    for (let i = startIndex; i < this.length; i++) {
+        acc = callback(acc, this[i], i, this);
+    }
+    return acc;
 };
 
 // ---------- Tests ----------
@@ -38,7 +51,7 @@ console.log([1, 2, 3, 4].myFilter(x => x % 2 === 0)); // [2, 4]
 console.log([0, 1, '', 'a', null, undefined, 2].myFilter(Boolean)); // [1, 'a', 2] — truthy check
 
 console.log([1, 2, 3, 4].myReduce((acc, x) => acc + x, 0)); // 10
-console.log([1, 2, 3, 4].myReduce((acc, x) => acc + x));    // 10 (no initial value)
+console.log([1, 2, 3, 4].myReduce((acc, x) => acc + x));    // 10 (no initial value) take first element from array as init
 
 try {
     [].myReduce((acc, x) => acc + x); // should throw, like native reduce does

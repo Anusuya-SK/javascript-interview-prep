@@ -54,6 +54,16 @@ node debounce.js
 - Declaring a loop-local variable (e.g. `const output = ...`) inside vs. outside the loop makes no real performance difference — the loop body re-executes fully each iteration either way. Declaring it inside (with `const`) is just slightly cleaner scoping style, not a memory/performance concern.
 - JS falsy values: `false, 0, -0, 0n, "", null, undefined, NaN` — everything else is truthy (including `'0'` as a string, `[]`, `{}`).
 
+**Q3 (bonus) — throwing errors correctly**
+
+- `throw` can technically throw anything (`throw "string"`), but always throw an `Error` object (or subtype) — it auto-includes `.message`, `.name`, and `.stack` (a trace of where/how it was thrown), which plain strings don't have.
+- Use the right Error subtype for the situation:
+  - `TypeError` — wrong type/kind of value used (e.g. `reduce` on empty array with no initial value — matches native JS behavior exactly)
+  - `RangeError` — value outside a valid range
+  - `SyntaxError` — malformed code (usually thrown by the engine itself)
+  - `Error` — generic fallback
+- Throwing the correct subtype lets calling code do `if (e instanceof TypeError) {...}` to handle specific error kinds differently — throwing a plain string breaks this check.
+
 ## Notes
 
 Each solution file includes the problem statement as a comment and test cases showing expected output.
