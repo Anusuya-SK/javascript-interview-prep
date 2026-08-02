@@ -16,7 +16,7 @@ node debounce.js
 | --- | ------------------------------------------- | ----------------- | -------------------------------------------- | ------ |
 | 1   | Implement `debounce(fn, delay)`             | Utility functions | [`debounce.js`](./debounce.js)               | ✅     |
 | 2   | Implement `throttle(fn, limit)`             | Utility functions | [`throttle.js`](./throttle.js)               | ✅     |
-| 3   | Custom `map`/`filter`/`reduce`              | Array methods     | [`array-polyfills.js`](./array-polyfills.js) | 🔲     |
+| 3   | Custom `map`/`filter`/`reduce`              | Array methods     | [`array-polyfills.js`](./array-polyfills.js) | ✅     |
 | 4   | Flatten nested array                        | Array methods     |                                              | 🔲     |
 | 5   | Implement `Function.prototype.myBind`       | Polyfills         |                                              | 🔲     |
 | 6   | Implement `curry(fn)`                       | Utility functions |                                              | 🔲     |
