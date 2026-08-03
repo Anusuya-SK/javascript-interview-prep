@@ -12,23 +12,23 @@ node debounce.js
 
 ## Progress
 
-| #   | Question                                    | Topic             | File                                         | Status |
-| --- | ------------------------------------------- | ----------------- | -------------------------------------------- | ------ |
-| 1   | Implement `debounce(fn, delay)`             | Utility functions | [`debounce.js`](./debounce.js)               | ✅     |
-| 2   | Implement `throttle(fn, limit)`             | Utility functions | [`throttle.js`](./throttle.js)               | ✅     |
-| 3   | Custom `map`/`filter`/`reduce`              | Array methods     | [`array-polyfills.js`](./array-polyfills.js) | ✅     |
-| 4   | Flatten nested array                        | Array methods     |                                              | 🔲     |
-| 5   | Implement `Function.prototype.myBind`       | Polyfills         |                                              | 🔲     |
-| 6   | Implement `curry(fn)`                       | Utility functions |                                              | 🔲     |
-| 7   | Implement `deepClone(obj)`                  | Utility functions |                                              | 🔲     |
-| 8   | Implement `memoize(fn)`                     | Utility functions |                                              | 🔲     |
-| 9   | Closures + var/let in loop — predict output | Core JS           |                                              | 🔲     |
-| 10  | Event loop — predict output                 | Core JS           |                                              | 🔲     |
-| 11  | Custom `Promise` class                      | Async/Promises    |                                              | 🔲     |
-| 12  | Implement `Promise.all`                     | Async/Promises    |                                              | 🔲     |
-| 13  | `EventEmitter` class                        | Machine coding    |                                              | 🔲     |
-| 14  | `LRUCache` class                            | DSA               |                                              | 🔲     |
-| 15  | Debounced autocomplete (race conditions)    | Machine coding    |                                              | 🔲     |
+| #   | Question                                     | Topic             | File                                         | Status |
+| --- | -------------------------------------------- | ----------------- | -------------------------------------------- | ------ |
+| 1   | Implement `debounce(fn, delay)`              | Utility functions | [`debounce.js`](./debounce.js)               | ✅     |
+| 2   | Implement `throttle(fn, limit)`              | Utility functions | [`throttle.js`](./throttle.js)               | ✅     |
+| 3   | Custom `map`/`filter`/`reduce`               | Array methods     | [`array-polyfills.js`](./array-polyfills.js) | ✅     |
+| 4   | Flatten a deeply nested array (no `.flat()`) | Array methods     | [`array-flatten.js`](./array-flatten.js)     | ✅     |
+| 5   | Implement `Function.prototype.myBind`        | Polyfills         |                                              | 🔲     |
+| 6   | Implement `curry(fn)`                        | Utility functions |                                              | 🔲     |
+| 7   | Implement `deepClone(obj)`                   | Utility functions |                                              | 🔲     |
+| 8   | Implement `memoize(fn)`                      | Utility functions |                                              | 🔲     |
+| 9   | Closures + var/let in loop — predict output  | Core JS           |                                              | 🔲     |
+| 10  | Event loop — predict output                  | Core JS           |                                              | 🔲     |
+| 11  | Custom `Promise` class                       | Async/Promises    |                                              | 🔲     |
+| 12  | Implement `Promise.all`                      | Async/Promises    |                                              | 🔲     |
+| 13  | `EventEmitter` class                         | Machine coding    |                                              | 🔲     |
+| 14  | `LRUCache` class                             | DSA               |                                              | 🔲     |
+| 15  | Debounced autocomplete (race conditions)     | Machine coding    |                                              | 🔲     |
 
 ## Bonus / Follow-up variations
 
@@ -63,6 +63,11 @@ node debounce.js
   - `SyntaxError` — malformed code (usually thrown by the engine itself)
   - `Error` — generic fallback
 - Throwing the correct subtype lets calling code do `if (e instanceof TypeError) {...}` to handle specific error kinds differently — throwing a plain string breaks this check.
+
+**Q4 — flatten nested array**
+
+- Recursive approach: loop through the array, if an element is itself an array (`Array.isArray(el)`), recursively flatten it first; otherwise push it directly into the result.
+- Common bug: `result.push(output)` pushes the recursive result as a single nested array element (doesn't actually flatten). Fix: `result.push(...output)` (spread) or `result = result.concat(output)` — both merge the inner array's elements individually instead of nesting them.
 
 ## Notes
 
